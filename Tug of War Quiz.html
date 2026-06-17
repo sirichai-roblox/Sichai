@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<!-- saved from url=(0114)file:///C:/Users/siric/Documents/Codex/2026-06-17/files-mentioned-by-the-user-codex-2/outputs/tug-of-war-quiz.html -->
+<html lang="th"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tug of War Quiz</title>
+  <style>
+    :root {
+      --blue: #0759c9;
+      --blue-dark: #023985;
+      --red: #d71920;
+      --red-dark: #990707;
+      --gold: #ffc928;
+      --grass: #6fd42d;
+      --ink: #11131a;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { height: 100%; margin: 0; overflow: hidden; }
+    body {
+      font-family: "Arial Rounded MT Bold", "Tahoma", "Arial", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 16%, rgba(255,255,255,.9) 0 3.2vw, transparent 3.35vw),
+        radial-gradient(circle at 19% 10%, rgba(255,255,255,.72) 0 2.2vw, transparent 2.35vw),
+        radial-gradient(circle at 82% 15%, rgba(255,255,255,.85) 0 3vw, transparent 3.15vw),
+        linear-gradient(#46c4ff 0 43%, #79d545 43% 100%);
+      user-select: none;
+    }
+
+    .game {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      min-width: 900px;
+      min-height: 560px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .game::before {
+      content: "";
+      position: absolute;
+      inset: 42% 0 0;
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(255,255,255,.32), transparent 38%),
+        repeating-linear-gradient(178deg, rgba(34,122,16,.14) 0 2px, transparent 2px 48px),
+        linear-gradient(#98e739, #45b827 62%, #238c1e);
+      z-index: -2;
+    }
+
+    .game::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 15.8%;
+      height: 59.5%;
+      border-left: .35vw dashed rgba(255,255,255,.95);
+      filter: drop-shadow(0 2px 0 rgba(0,0,0,.18));
+      z-index: 1;
+    }
+
+    .confetti {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, #ff4b36 0 .26vw, transparent .28vw),
+        radial-gradient(circle at 24% 75%, #ffda2f 0 .24vw, transparent .26vw),
+        radial-gradient(circle at 38% 61%, #e93ab4 0 .22vw, transparent .24vw),
+        radial-gradient(circle at 62% 27%, #ff3a3a 0 .28vw, transparent .3vw),
+        radial-gradient(circle at 72% 80%, #39a9ff 0 .24vw, transparent .26vw),
+        radial-gradient(circle at 84% 66%, #ffd932 0 .25vw, transparent .27vw);
+      opacity: .9;
+      z-index: -1;
+    }
+
+    .top-title {
+      position: absolute;
+      left: 50%;
+      top: 2.7%;
+      transform: translateX(-50%);
+      width: 27vw;
+      min-width: 330px;
+      height: 10.8vh;
+      min-height: 70px;
+      background: linear-gradient(#423019, #171717);
+      border: .35vw solid #60421e;
+      border-radius: 1vw;
+      box-shadow: 0 .45vw 0 #0a0a0a, inset 0 .25vw 0 rgba(255,255,255,.16);
+      z-index: 8;
+      display: grid;
+      place-items: center;
+      padding-top: .3vh;
+    }
+
+    .top-title::before,
+    .top-title::after {
+      content: "";
+      position: absolute;
+      top: 63%;
+      width: 8vw;
+      height: 1vw;
+      min-height: 10px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, #c57521 0 10px, #f0b24a 10px 20px);
+      border: 3px solid #5b3513;
+      box-shadow: 0 3px 0 #1d140b;
+    }
+    .top-title::before { left: -5.3vw; transform: rotate(8deg); }
+    .top-title::after { right: -5.3vw; transform: rotate(-8deg); }
+
+    .title-main {
+      font-size: clamp(30px, 3.7vw, 62px);
+      font-weight: 1000;
+      line-height: .82;
+      color: #fff;
+      text-shadow: 0 5px 0 #042b72, 3px 3px 0 #002d9d, -3px -2px 0 #63c8ff;
+      letter-spacing: 0;
+      transform: rotate(-3deg);
+    }
+    .title-main b {
+      color: #ff2419;
+      text-shadow: 0 5px 0 #750500, 3px 3px 0 #ffbe2f, -2px -2px 0 #fff;
+    }
+    .title-main span {
+      font-size: .53em;
+      color: #ffcd25;
+      text-shadow: 0 4px 0 #5b2600, 2px 2px 0 #fff;
+      vertical-align: middle;
+    }
+    .title-sub {
+      font-size: clamp(21px, 2.15vw, 38px);
+      color: #fff;
+      font-weight: 1000;
+      line-height: .85;
+      text-shadow: 0 5px 0 #1b1b1b;
+    }
+
+    .header {
+      position: absolute;
+      top: 3%;
+      width: 32vw;
+      height: 12.4vh;
+      border: .28vw solid rgba(0,0,0,.42);
+      box-shadow: inset 0 .22vw 0 rgba(255,255,255,.4), 0 .3vw .5vw rgba(0,0,0,.25);
+      display: grid;
+      grid-template-columns: 6.2vw 1fr 7vw;
+      align-items: center;
+      padding: .75vw 1.8vw;
+      z-index: 6;
+    }
+    .header.blue {
+      left: .9vw;
+      color: #fff;
+      background: linear-gradient(#086eef, #024bac 70%, #024095);
+      border-radius: 1vw .9vw .7vw .7vw;
+    }
+    .header.red {
+      right: .9vw;
+      color: #fff;
+      background: linear-gradient(#f32a31, #c90d14 70%, #b4060c);
+      border-radius: .9vw 1vw .7vw .7vw;
+      grid-template-columns: 7vw 1fr 6.2vw;
+    }
+    .shield {
+      width: 4.4vw;
+      height: 4.8vw;
+      min-width: 50px;
+      min-height: 54px;
+      clip-path: polygon(50% 0, 90% 16%, 86% 70%, 50% 100%, 14% 70%, 10% 16%);
+      background: linear-gradient(#ffed55, #b5690d);
+      display: grid;
+      place-items: center;
+      filter: drop-shadow(0 .28vw .2vw rgba(0,0,0,.42));
+    }
+    .shield::before {
+      content: "★";
+      width: 72%;
+      height: 72%;
+      display: grid;
+      place-items: center;
+      clip-path: inherit;
+      color: #fff;
+      font-size: clamp(24px, 2.2vw, 42px);
+      background: linear-gradient(#357fff, #00479c);
+    }
+    .red .shield::before { background: linear-gradient(#ff5757, #a80708); }
+    .team-name {
+      font-size: clamp(27px, 2.4vw, 44px);
+      font-weight: 1000;
+      text-shadow: 0 .22vw 0 rgba(0,0,0,.28);
+      white-space: nowrap;
+    }
+    .red .team-name { text-align: right; }
+    .score-box {
+      height: 72%;
+      min-height: 58px;
+      border-radius: .9vw;
+      background: rgba(0,0,0,.34);
+      border: .17vw solid rgba(0,0,0,.42);
+      display: grid;
+      place-items: center;
+      font-size: clamp(46px, 4.5vw, 76px);
+      font-weight: 1000;
+      line-height: 1;
+      box-shadow: inset 0 .18vw .25vw rgba(0,0,0,.34);
+    }
+
+    .panel {
+      position: absolute;
+      top: 13.5%;
+      width: 33.2vw;
+      height: 60vh;
+      min-height: 420px;
+      border-radius: 1vw;
+      border: .28vw solid currentColor;
+      background: rgba(255,255,255,.9);
+      box-shadow: inset 0 .25vw 0 rgba(255,255,255,.7), 0 .35vw .5vw rgba(0,0,0,.28);
+      padding: 1.5vw 2vw 1.2vw;
+      z-index: 5;
+    }
+    .panel.blue {
+      left: .9vw;
+      color: #0759c9;
+      background: linear-gradient(110deg, rgba(255,255,255,.95), rgba(227,244,255,.92));
+    }
+    .panel.red {
+      right: .9vw;
+      color: #d71920;
+      background: linear-gradient(250deg, rgba(255,255,255,.95), rgba(255,231,232,.92));
+    }
+    .panel-inner {
+      height: 100%;
+      border-radius: .9vw;
+      border: .18vw solid color-mix(in srgb, currentColor 40%, #fff);
+      padding: 11.8vh 1.45vw 1.6vh;
+      display: grid;
+      grid-template-rows: minmax(105px, 15vh) minmax(82px, 1fr) minmax(82px, 1fr);
+      gap: 1.15vh;
+      background: rgba(255,255,255,.54);
+      position: relative;
+    }
+    .panel-badge,
+    .choose-badge {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: .32vw;
+      color: #fff;
+      font-weight: 1000;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 .2vw .18vw rgba(0,0,0,.18);
+      white-space: nowrap;
+    }
+    .panel-badge {
+      top: 1.45vh;
+      width: 14vw;
+      height: 5.1vh;
+      font-size: clamp(23px, 2vw, 36px);
+      background: linear-gradient(#126de4, #03469b);
+    }
+    .red .panel-badge { background: linear-gradient(#e7282f, #a7080d); }
+    .choose-badge {
+      top: 6.8vh;
+      width: 17.5vw;
+      height: 5vh;
+      border-radius: .9vw;
+      font-size: clamp(24px, 2vw, 37px);
+      background: linear-gradient(#064ba5, #01327b);
+    }
+    .red .choose-badge { background: linear-gradient(#bb0a0e, #890305); }
+
+    .question {
+      display: grid;
+      grid-template-columns: 4.2vw 1fr;
+      align-items: start;
+      gap: .65vw;
+      padding-top: .2vh;
+      color: #050505;
+      font-size: clamp(21px, 1.75vw, 34px);
+      font-weight: 1000;
+      line-height: 1.2;
+      min-height: 0;
+    }
+    .qnum {
+      width: 3.3vw;
+      height: 3.3vw;
+      min-width: 45px;
+      min-height: 45px;
+      border-radius: 50%;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: clamp(22px, 1.8vw, 34px);
+      background: linear-gradient(#1f7fff, #044db4);
+      box-shadow: 0 .16vw 0 rgba(0,0,0,.28);
+    }
+    .red .qnum { background: linear-gradient(#ff383d, #ce080e); }
+    .question-text {
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+    .question-text strong {
+      font-weight: 1000;
+      text-decoration: underline;
+      text-decoration-thickness: .12em;
+      text-underline-offset: .12em;
+    }
+
+    .answer {
+      border: .2vw solid currentColor;
+      border-bottom-width: .45vw;
+      border-radius: .9vw;
+      background: linear-gradient(120deg, #fff, color-mix(in srgb, currentColor 10%, #fff));
+      color: #050505;
+      font: inherit;
+      font-weight: 1000;
+      display: flex;
+      align-items: center;
+      gap: .9vw;
+      padding: 0 2.25vw;
+      font-size: clamp(25px, 2.25vw, 46px);
+      cursor: pointer;
+      box-shadow: 0 .2vw .18vw rgba(0,0,0,.16);
+      min-height: 0;
+      touch-action: manipulation;
+    }
+    .answer .letter {
+      color: currentColor;
+      font-size: 1.08em;
+      min-width: 3.1vw;
+      text-align: right;
+      flex: none;
+    }
+    .answer span:last-child {
+      min-width: 0;
+      overflow-wrap: anywhere;
+      line-height: 1.08;
+    }
+    .answer.correct {
+      background: linear-gradient(#eaffd8, #b7fb87);
+      border-color: #19a400;
+      color: #0e7900;
+      transform: scale(1.02);
+    }
+    .answer.wrong,
+    .side.locked .answer:not(.correct) {
+      background: linear-gradient(#efefef, #d4d4d4);
+      border-color: #919191;
+      color: #777;
+      cursor: default;
+      filter: grayscale(.35);
+    }
+    .side.locked::after {
+      content: "ล็อก";
+      position: absolute;
+      right: 2.4vw;
+      top: 17vh;
+      padding: .4vh 1vw;
+      border-radius: 999px;
+      background: #111;
+      color: #fff;
+      font-size: clamp(18px, 1.25vw, 26px);
+      z-index: 7;
+    }
+
+    .center {
+      position: absolute;
+      left: 34%;
+      right: 34%;
+      top: 15%;
+      bottom: 17%;
+      display: grid;
+      grid-template-rows: 7vh 10.7vh 1fr;
+      justify-items: center;
+      z-index: 3;
+      pointer-events: none;
+    }
+    .question-count {
+      width: 13.6vw;
+      min-width: 180px;
+      height: 5.5vh;
+      border-radius: .55vw;
+      border: .25vw solid #7b441b;
+      background: linear-gradient(#764319, #42200c);
+      color: #fff;
+      font-size: clamp(21px, 1.7vw, 34px);
+      font-weight: 1000;
+      display: grid;
+      place-items: center;
+      text-shadow: 0 .18vw 0 rgba(0,0,0,.4);
+      box-shadow: 0 .22vw 0 rgba(0,0,0,.35);
+      z-index: 4;
+    }
+    .timer {
+      width: 13.5vw;
+      min-width: 170px;
+      height: 9.7vh;
+      min-height: 72px;
+      border-radius: 1.2vw;
+      border: .35vw solid #ffb321;
+      background: linear-gradient(#252a30, #0e1218);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .8vw;
+      box-shadow: 0 .25vw 0 #775000, inset 0 .2vw 0 rgba(255,255,255,.2);
+      font-size: clamp(50px, 5.2vw, 92px);
+      font-weight: 1000;
+      line-height: 1;
+      z-index: 4;
+    }
+    .clock {
+      font-size: .55em;
+      width: 1.05em;
+      height: 1.05em;
+      border-radius: 50%;
+      border: .09em solid #fff;
+      position: relative;
+    }
+    .clock::before,
+    .clock::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: .08em;
+      background: #fff;
+      transform-origin: bottom center;
+      border-radius: 999px;
+    }
+    .clock::before { height: .35em; transform: translate(-50%, -100%) rotate(0deg); }
+    .clock::after { height: .25em; transform: translate(-50%, -100%) rotate(110deg); }
+
+    .field {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .rope-wrap {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: 108%;
+      height: 18%;
+      transform: translateX(calc(-50% + var(--rope-shift, 0px)));
+      transition: transform .55s cubic-bezier(.2,.86,.22,1);
+    }
+    .rope {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 44%;
+      height: 1vw;
+      min-height: 10px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, #5d3012 0 13px, #d18535 13px 26px, #8f4b1b 26px 39px);
+      border: 2px solid #552813;
+      box-shadow: 0 .25vw 0 rgba(0,0,0,.2);
+    }
+    .rope::before,
+    .rope::after {
+      content: "";
+      position: absolute;
+      top: -1.15vw;
+      width: 1.8vw;
+      height: 3.6vw;
+      border: .45vw solid #6d3617;
+      border-top-color: transparent;
+      border-radius: 50%;
+    }
+    .rope::before { left: -1.1vw; transform: rotate(28deg); }
+    .rope::after { right: -1.1vw; transform: rotate(-28deg); }
+    .knot {
+      position: absolute;
+      left: 50%;
+      top: 25%;
+      width: 1.2vw;
+      height: 4.2vw;
+      min-width: 15px;
+      min-height: 54px;
+      transform: translateX(-50%);
+      background: linear-gradient(#ff2d2d, #bd0a0d);
+      clip-path: polygon(50% 0, 80% 23%, 66% 100%, 50% 84%, 34% 100%, 20% 23%);
+      filter: drop-shadow(0 .18vw .1vw rgba(0,0,0,.32));
+      z-index: 2;
+    }
+    .flag {
+      position: absolute;
+      left: calc(50% - .55vw);
+      top: 73%;
+      width: 3vw;
+      height: 3.1vw;
+      transform: translateX(var(--rope-shift, 0px));
+      transition: transform .55s cubic-bezier(.2,.86,.22,1);
+      z-index: 3;
+    }
+    .flag::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: .28vw;
+      height: 3.1vw;
+      background: #fff;
+      border-radius: 999px;
+      box-shadow: 0 1px 0 rgba(0,0,0,.25);
+    }
+    .flag::after {
+      content: "";
+      position: absolute;
+      left: .2vw;
+      top: .25vw;
+      width: 2.5vw;
+      height: 1.45vw;
+      border-radius: .25vw .55vw .55vw .25vw;
+      background: linear-gradient(#ff3636, #d50912);
+      box-shadow: 0 .16vw 0 rgba(0,0,0,.2);
+    }
+
+    .team-people {
+      position: absolute;
+      top: 20%;
+      width: 45%;
+      height: 42%;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      gap: .15vw;
+    }
+    .team-people.blue { left: 1%; }
+    .team-people.red { right: 1%; transform: scaleX(-1); }
+    .kid {
+      position: relative;
+      width: 31%;
+      height: 86%;
+      animation: tug .9s ease-in-out infinite alternate;
+    }
+    .kid:nth-child(2) { animation-delay: -.18s; height: 92%; }
+    .kid:nth-child(3) { animation-delay: -.34s; }
+    @keyframes tug {
+      from { transform: translateX(-.25vw) rotate(-1deg); }
+      to { transform: translateX(.25vw) rotate(1deg); }
+    }
+    .head {
+      position: absolute;
+      left: 33%;
+      top: 4%;
+      width: 38%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: #ffd1a1;
+      border: .18vw solid #4b250f;
+      z-index: 3;
+    }
+    .head::before {
+      content: "";
+      position: absolute;
+      left: -7%;
+      top: -18%;
+      width: 102%;
+      height: 44%;
+      background: #1e1208;
+      border-radius: 60% 45% 35% 20%;
+      transform: rotate(-12deg);
+    }
+    .head::after {
+      content: ">";
+      position: absolute;
+      left: 31%;
+      top: 30%;
+      color: #321300;
+      font-size: clamp(13px, 1.1vw, 22px);
+      font-weight: 1000;
+      transform: rotate(90deg);
+    }
+    .mouth {
+      position: absolute;
+      left: 55%;
+      top: 61%;
+      width: 24%;
+      height: 10%;
+      background: #9d1110;
+      border-radius: 0 0 999px 999px;
+      z-index: 4;
+    }
+    .body {
+      position: absolute;
+      left: 31%;
+      top: 38%;
+      width: 43%;
+      height: 34%;
+      border-radius: 26% 32% 18% 18%;
+      background: linear-gradient(110deg, #fff 0 26%, #1481ff 26% 100%);
+      border: .18vw solid #18406c;
+      transform: rotate(-10deg);
+      z-index: 2;
+    }
+    .red .body { background: linear-gradient(110deg, #fff 0 26%, #ef2b2f 26% 100%); }
+    .arm {
+      position: absolute;
+      left: 58%;
+      top: 46%;
+      width: 42%;
+      height: 10%;
+      border-radius: 999px;
+      background: #ffc58f;
+      border: .14vw solid #5a2b13;
+      transform: rotate(18deg);
+      z-index: 4;
+    }
+    .leg {
+      position: absolute;
+      top: 69%;
+      width: 15%;
+      height: 27%;
+      background: #ffd1a1;
+      border: .14vw solid #512810;
+      border-radius: 999px;
+      transform-origin: top center;
+      z-index: 1;
+    }
+    .leg.one { left: 35%; transform: rotate(24deg); }
+    .leg.two { left: 58%; transform: rotate(-18deg); }
+    .shoe {
+      position: absolute;
+      bottom: -4%;
+      width: 24%;
+      height: 11%;
+      border-radius: 999px;
+      background: #073f9b;
+      border: .12vw solid #111;
+      z-index: 5;
+    }
+    .shoe.one { left: 42%; }
+    .shoe.two { left: 63%; }
+    .red .shoe { background: #d91920; }
+
+    .score-track {
+      position: absolute;
+      left: 50%;
+      bottom: 21.2%;
+      transform: translateX(-50%);
+      width: 48vw;
+      height: 6.5vh;
+      min-height: 48px;
+      border-radius: 1vw;
+      background: linear-gradient(#5d2c0e, #241205);
+      border: .22vw solid #160a04;
+      box-shadow: 0 .25vw 0 rgba(0,0,0,.38);
+      z-index: 7;
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      align-items: center;
+      padding: 0 2vw;
+      color: #fff;
+      font-size: clamp(21px, 1.8vw, 35px);
+      font-weight: 1000;
+    }
+    .score-track::before {
+      content: "";
+      position: absolute;
+      left: 2vw;
+      right: 2vw;
+      bottom: .75vh;
+      height: .7vw;
+      min-height: 7px;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, #9f4b1c 0 16px, #e28b36 16px 32px);
+      border: 2px solid #4f260c;
+      z-index: -1;
+    }
+    .tick {
+      text-align: center;
+      text-shadow: 0 .16vw 0 #000;
+      position: relative;
+    }
+    .tick::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -1.95vh;
+      width: .42vw;
+      height: 1.4vh;
+      transform: translateX(-50%);
+      border-radius: 999px;
+      background: #1f9dff;
+      border: 1px solid #001f52;
+    }
+    .tick.pos::after { background: #ff3030; border-color: #6a0000; }
+    .score-marker {
+      position: absolute;
+      left: calc(50% + var(--marker-shift, 0px));
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 4vw;
+      height: 4.8vw;
+      min-width: 56px;
+      min-height: 66px;
+      clip-path: polygon(50% 0, 90% 20%, 82% 72%, 50% 100%, 18% 72%, 10% 20%);
+      background: linear-gradient(#ffef4b, #ffa600);
+      border: .25vw solid #6d3100;
+      display: grid;
+      place-items: center;
+      color: #111;
+      font-size: clamp(26px, 2.1vw, 42px);
+      box-shadow: 0 .26vw .16vw rgba(0,0,0,.38);
+      z-index: 2;
+    }
+
+    .bottom-panel {
+      position: absolute;
+      bottom: 9%;
+      height: 15.6vh;
+      min-height: 112px;
+      z-index: 5;
+      border-radius: .8vw;
+      border: .2vw solid currentColor;
+      background: rgba(255,255,255,.9);
+      box-shadow: 0 .25vw .25vw rgba(0,0,0,.23);
+      overflow: hidden;
+    }
+    .rules {
+      left: 1.8vw;
+      width: 26.8vw;
+      color: #0759c9;
+    }
+    .status {
+      right: 2.2vw;
+      width: 30.5vw;
+      color: #d71920;
+    }
+    .bottom-title {
+      height: 3.9vh;
+      min-height: 31px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: clamp(16px, 1.25vw, 25px);
+      font-weight: 1000;
+      background: linear-gradient(#0968de, #03469c);
+    }
+    .status .bottom-title { background: linear-gradient(#dc1d22, #ad080b); }
+    .rule-list {
+      margin: .45vh 1vw;
+      padding: 0;
+      list-style: none;
+      color: #111;
+      font-size: clamp(12px, .82vw, 17px);
+      font-weight: 800;
+      line-height: 1.34;
+    }
+    .rule-list li { display: flex; align-items: center; gap: .42vw; }
+    .icon {
+      width: 1.35vw;
+      height: 1.35vw;
+      min-width: 20px;
+      min-height: 20px;
+      border-radius: 50%;
+      display: inline-grid;
+      place-items: center;
+      color: #fff;
+      font-size: .8em;
+      flex: none;
+    }
+    .icon.tap { background: #0a67d5; }
+    .icon.ok { background: #14b939; }
+    .icon.lock { background: #d71920; }
+    .icon.time { background: #ffae23; }
+    .goal {
+      position: absolute;
+      left: 50%;
+      bottom: 7.7%;
+      width: 23vw;
+      min-width: 300px;
+      transform: translateX(-50%);
+      color: #fff;
+      z-index: 6;
+      text-align: center;
+    }
+    .goal-label {
+      display: inline-grid;
+      grid-template-columns: 2vw auto;
+      gap: .6vw;
+      align-items: center;
+      padding: .35vh 2.3vw;
+      border-radius: .25vw;
+      background: linear-gradient(#095e28, #063b1e);
+      border: .18vw solid #032410;
+      font-size: clamp(22px, 1.6vw, 32px);
+      font-weight: 1000;
+      color: #ffd22f;
+      box-shadow: 0 .22vw 0 rgba(0,0,0,.28);
+    }
+    .goal-card {
+      margin-top: -1.3vh;
+      padding: 2.7vh 1vw 1.6vh;
+      border-radius: 0 0 1vw 1vw;
+      background: linear-gradient(#0d765f, #0c3c42);
+      border: .22vw solid #06311f;
+      font-size: clamp(18px, 1.35vw, 28px);
+      font-weight: 1000;
+      line-height: 1.35;
+      text-shadow: 0 .17vw 0 rgba(0,0,0,.38);
+    }
+
+    .team-dots {
+      padding: .9vh 2.1vw;
+      display: grid;
+      gap: .55vh;
+      color: #111;
+      font-size: clamp(15px, 1vw, 22px);
+      font-weight: 1000;
+    }
+    .dot-row {
+      display: grid;
+      grid-template-columns: 8.8vw 1fr;
+      align-items: center;
+      gap: 1vw;
+      border-bottom: .14vw solid rgba(215,25,32,.25);
+      padding-bottom: .45vh;
+    }
+    .dot-row:last-child { border-bottom: 0; }
+    .dot-label {
+      display: flex;
+      align-items: center;
+      gap: .45vw;
+      color: #0759c9;
+    }
+    .dot-row.red-team .dot-label { color: #d71920; }
+    .tiny-icon {
+      width: 1.45vw;
+      height: 1.45vw;
+      min-width: 20px;
+      min-height: 20px;
+      border-radius: 50%;
+      background: currentColor;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: .74em;
+    }
+    .dots { display: flex; gap: .6vw; }
+    .dot {
+      width: 1.45vw;
+      height: 1.45vw;
+      min-width: 20px;
+      min-height: 20px;
+      border-radius: 50%;
+      border: .13vw solid #aaa;
+      background: #d8d8d8;
+      box-shadow: inset 0 .15vw .1vw rgba(255,255,255,.6);
+    }
+    .dot.on.blue { background: linear-gradient(#2ca5ff, #0362c8); border-color: #003c8b; }
+    .dot.on.red { background: linear-gradient(#ff5559, #d50912); border-color: #8b0000; }
+
+    .control {
+      position: absolute;
+      bottom: 1.8%;
+      height: 6.4vh;
+      min-height: 50px;
+      border: .18vw solid rgba(0,0,0,.42);
+      border-bottom-width: .36vw;
+      border-radius: .9vw;
+      color: #fff;
+      font-size: clamp(20px, 1.4vw, 30px);
+      font-weight: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7vw;
+      cursor: pointer;
+      z-index: 9;
+      box-shadow: 0 .2vw .22vw rgba(0,0,0,.3);
+    }
+    .sound {
+      left: .9vw;
+      width: 12vw;
+      background: linear-gradient(#164d91, #06265d);
+    }
+    .home {
+      left: 50%;
+      width: 15vw;
+      transform: translateX(-50%);
+      background: linear-gradient(#9839d6, #5420a3);
+    }
+    .restart {
+      right: .9vw;
+      width: 16vw;
+      background: linear-gradient(#0db95a, #068339);
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,.38);
+      z-index: 20;
+    }
+    .overlay.show { display: grid; }
+    .start-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      background: rgba(0,0,0,.22);
+      z-index: 18;
+      pointer-events: auto;
+    }
+    .start-overlay.show { display: grid; }
+    .start-box {
+      width: min(42vw, 620px);
+      min-width: 390px;
+      border-radius: 1vw;
+      border: .35vw solid #ffcf27;
+      background: linear-gradient(#fff, #eaf7ff);
+      box-shadow: 0 1vw 2vw rgba(0,0,0,.32);
+      padding: 3.2vh 3vw;
+      text-align: center;
+    }
+    .start-title {
+      font-size: clamp(36px, 4vw, 68px);
+      font-weight: 1000;
+      color: #123a91;
+      text-shadow: 0 .2vw 0 rgba(0,0,0,.12);
+      line-height: 1;
+    }
+    .start-sub {
+      margin: 1.3vh 0 2.4vh;
+      font-size: clamp(20px, 1.55vw, 30px);
+      font-weight: 1000;
+      color: #111;
+    }
+    .start-button {
+      min-width: 16vw;
+      height: 8vh;
+      min-height: 62px;
+      border: .2vw solid rgba(0,0,0,.36);
+      border-bottom-width: .45vw;
+      border-radius: .9vw;
+      background: linear-gradient(#18c968, #07853a);
+      color: #fff;
+      font-size: clamp(28px, 2.4vw, 46px);
+      font-weight: 1000;
+      cursor: pointer;
+      box-shadow: 0 .3vw .3vw rgba(0,0,0,.28);
+    }
+    .winner-box {
+      width: min(55vw, 760px);
+      min-width: 430px;
+      border-radius: 1vw;
+      border: .35vw solid #ffcf27;
+      background: linear-gradient(#fff, #eaf7ff);
+      box-shadow: 0 1vw 2vw rgba(0,0,0,.35);
+      padding: 4vh 3vw;
+      text-align: center;
+    }
+    .winner-title {
+      font-size: clamp(40px, 5vw, 82px);
+      font-weight: 1000;
+      line-height: 1;
+      color: var(--winner-color, #0759c9);
+      text-shadow: 0 .25vw 0 rgba(0,0,0,.12);
+    }
+    .winner-sub {
+      margin-top: 1vh;
+      font-size: clamp(24px, 2.2vw, 38px);
+      font-weight: 1000;
+    }
+    .winner-actions {
+      margin-top: 3vh;
+      display: flex;
+      justify-content: center;
+      gap: 1vw;
+    }
+    .modal-button {
+      min-width: 12vw;
+      height: 6vh;
+      min-height: 48px;
+      border: 0;
+      border-radius: .6vw;
+      color: #fff;
+      background: linear-gradient(#17bc5f, #087b36);
+      font-size: clamp(19px, 1.3vw, 28px);
+      font-weight: 1000;
+      cursor: pointer;
+    }
+
+    .flash {
+      animation: flash .38s ease;
+    }
+    @keyframes flash {
+      0% { filter: brightness(1); }
+      45% { filter: brightness(1.4); }
+      100% { filter: brightness(1); }
+    }
+
+    @media (max-aspect-ratio: 16/10) {
+      .game { min-width: 820px; }
+      .panel { width: 34vw; }
+      .center { left: 35%; right: 35%; }
+      .score-track { bottom: 22%; width: 50vw; }
+      .rules { width: 27vw; }
+      .status { width: 31vw; }
+    }
+  </style>
+</head>
+<body>
+  <main class="game" id="game" style="--rope-shift: 0px; --marker-shift: 0px;">
+    <div class="confetti"></div>
+
+    <section class="header blue">
+      <div class="shield"></div>
+      <div class="team-name">BLUE TEAM</div>
+      <div class="score-box" id="blueScore">0</div>
+    </section>
+
+    <section class="header red">
+      <div class="score-box" id="redScore">0</div>
+      <div class="team-name">RED TEAM</div>
+      <div class="shield"></div>
+    </section>
+
+    <div class="top-title" aria-label="Tug of War Quiz">
+      <div>
+        <div class="title-main">TUG <span>OF</span> <b>WAR</b></div>
+        <div class="title-sub">QUIZ</div>
+      </div>
+    </div>
+
+    <section class="panel blue side flash" id="blueSide" data-team="blue">
+      <div class="panel-inner">
+        <div class="panel-badge">BLUE TEAM</div>
+        <div class="choose-badge">เลือกคำตอบ</div>
+        <div class="question">
+          <div class="qnum" data-qnum="">41</div>
+          <div class="question-text" data-question="">She has two _____.</div>
+        </div>
+        <button class="answer" data-team="blue" data-choice="0"><span class="letter">A.</span><span data-answer-a="">Cats</span></button>
+        <button class="answer" data-team="blue" data-choice="1"><span class="letter">B.</span><span data-answer-b="">cats</span></button>
+      </div>
+    </section>
+
+    <section class="panel red side flash" id="redSide" data-team="red">
+      <div class="panel-inner">
+        <div class="panel-badge">RED TEAM</div>
+        <div class="choose-badge">เลือกคำตอบ</div>
+        <div class="question">
+          <div class="qnum" data-qnum="">41</div>
+          <div class="question-text" data-question="">She has two _____.</div>
+        </div>
+        <button class="answer" data-team="red" data-choice="0"><span class="letter">A.</span><span data-answer-a="">Cats</span></button>
+        <button class="answer" data-team="red" data-choice="1"><span class="letter">B.</span><span data-answer-b="">cats</span></button>
+      </div>
+    </section>
+
+    <section class="center">
+      <div class="question-count" id="questionCount">ข้อที่ 8 / 45</div>
+      <div class="timer"><span class="clock"></span><span id="timer">10</span></div>
+      <div class="field">
+        <div class="team-people blue" aria-hidden="true">
+          <div class="kid"><div class="head"><span class="mouth"></span></div><div class="body"></div><div class="arm"></div><div class="leg one"></div><div class="leg two"></div><div class="shoe one"></div><div class="shoe two"></div></div>
+          <div class="kid"><div class="head"><span class="mouth"></span></div><div class="body"></div><div class="arm"></div><div class="leg one"></div><div class="leg two"></div><div class="shoe one"></div><div class="shoe two"></div></div>
+          <div class="kid"><div class="head"><span class="mouth"></span></div><div class="body"></div><div class="arm"></div><div class="leg one"></div><div class="leg two"></div><div class="shoe one"></div><div class="shoe two"></div></div>
+        </div>
+        <div class="team-people red" aria-hidden="true">
+          <div class="kid"><div class="head"><span class="mouth"></span></div><div class="body"></div><div class="arm"></div><div class="leg one"></div><div class="leg two"></div><div class="shoe one"></div><div class="shoe two"></div></div>
+          <div class="kid"><div class="head"><span class="mouth"></span></div><div class="body"></div><div class="arm"></div><div class="leg one"></div><div class="leg two"></div><div class="shoe one"></div><div class="shoe two"></div></div>
+          <div class="kid"><div class="head"><span class="mouth"></span></div><div class="body"></div><div class="arm"></div><div class="leg one"></div><div class="leg two"></div><div class="shoe one"></div><div class="shoe two"></div></div>
+        </div>
+        <div class="rope-wrap" id="ropeWrap">
+          <div class="rope"></div>
+          <div class="knot"></div>
+        </div>
+        <div class="flag" id="flag"></div>
+      </div>
+    </section>
+
+    <section class="score-track" id="scoreTrack" aria-label="score from minus seven to plus seven">
+      <div class="score-marker" id="scoreMarker">0</div>
+    <div class="tick ">-7</div><div class="tick ">-6</div><div class="tick ">-5</div><div class="tick ">-4</div><div class="tick ">-3</div><div class="tick ">-2</div><div class="tick ">-1</div><div class="tick ">0</div><div class="tick pos">1</div><div class="tick pos">2</div><div class="tick pos">3</div><div class="tick pos">4</div><div class="tick pos">5</div><div class="tick pos">6</div><div class="tick pos">7</div></section>
+
+    <section class="bottom-panel rules">
+      <div class="bottom-title">กติกา</div>
+      <ul class="rule-list">
+        <li><span class="icon tap">☝</span>แตะคำตอบที่ถูกต้องก่อนฝ่ายตรงข้าม</li>
+        <li><span class="icon ok">✓</span>ตอบถูก ได้ 1 คะแนน</li>
+        <li><span class="icon lock">🔒</span>ตอบผิด ฝั่งนั้นจะถูกล็อกในข้อนั้น</li>
+        <li><span class="icon time">⏱</span>หมดเวลา 10 วินาที ไม่มีใครได้คะแนน</li>
+      </ul>
+    </section>
+
+    <section class="goal">
+      <div class="goal-label"><span>🏆</span><span>เป้าหมาย</span></div>
+      <div class="goal-card">ดึงเชือกไปให้ถึงฝั่งตรงข้ามก่อน<br>ใครถึงเส้นชัยก่อน ชนะ!</div>
+    </section>
+
+    <section class="bottom-panel status">
+      <div class="bottom-title">สถานะทีม</div>
+      <div class="team-dots">
+        <div class="dot-row">
+          <div class="dot-label"><span class="tiny-icon">↕</span>BLUE TEAM</div>
+          <div class="dots" id="blueDots"><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span></div>
+        </div>
+        <div class="dot-row red-team">
+          <div class="dot-label"><span class="tiny-icon">↕</span>RED TEAM</div>
+          <div class="dots" id="redDots"><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span><span class="dot "></span></div>
+        </div>
+      </div>
+    </section>
+
+    <button class="control sound" id="soundToggle">🔊 เปิดเสียง</button>
+    <button class="control home" id="fullscreen">⌂ เมนูหลัก</button>
+    <button class="control restart" id="restart">↻ เริ่มใหม่</button>
+
+    <section class="start-overlay" id="startOverlay">
+      <div class="start-box">
+        <div class="start-title">TUG OF WAR QUIZ</div>
+        <div class="start-sub">กด Start เพื่อเริ่มจับเวลาและเล่นเกม</div>
+        <button class="start-button" id="startGame">START</button>
+      </div>
+    </section>
+
+    <section class="overlay" id="overlay">
+      <div class="winner-box">
+        <div class="winner-title" id="winnerTitle">BLUE TEAM WINS!</div>
+        <div class="winner-sub" id="winnerSub">ถึง 7 คะแนนก่อน</div>
+        <div class="winner-actions">
+          <button class="modal-button" id="playAgain">เริ่มใหม่</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      { q: "Tom _____ my classmate.", a: ["is", "are"], correct: 0 },
+      { q: "My parents _____ at home now.", a: ["is", "are"], correct: 1 },
+      { q: "I _____ ready for the test.", a: ["am", "are"], correct: 0 },
+      { q: "Sarah _____ 13 years old.", a: ["is", "am"], correct: 0 },
+      { q: "The children _____ in the classroom.", a: ["are", "is"], correct: 0 },
+      { q: "We _____ good friends.", a: ["are", "am"], correct: 0 },
+      { q: "Jack _____ not a teacher.", a: ["is", "are"], correct: 0 },
+      { q: "My parents _____ not busy today.", a: ["aren't", "isn't"], correct: 0 },
+      { q: "I _____ not hungry.", a: ["am", "are"], correct: 0 },
+      { q: "The children _____ not at school.", a: ["aren't", "isn't"], correct: 0 },
+      { q: "_____ Emma your sister?", a: ["Is", "Are"], correct: 0 },
+      { q: "_____ your parents\nat home?", a: ["Is", "Are"], correct: 1 },
+      { q: "_____ the children happy?", a: ["Are", "Am"], correct: 0 },
+      { q: "Are you a student?", a: ["Yes, I am.", "Yes, he is."], correct: 0 },
+      { q: "Is David your friend?", a: ["Yes, he is.", "Yes, they are."], correct: 0 },
+      { q: "<strong>Tom</strong> is my friend.", a: ["He", "Him"], correct: 0 },
+      { q: "<strong>Sarah</strong> is a student.", a: ["Her", "She"], correct: 1 },
+      { q: "<strong>My parents</strong> are at home.", a: ["Them", "They"], correct: 1 },
+      { q: "<strong>Tom and Sam</strong> play football.", a: ["They", "Them"], correct: 0 },
+      { q: "<strong>My sister and I</strong> are classmates.", a: ["Us", "We"], correct: 1 },
+      { q: "<strong>The dog</strong> is hungry.", a: ["It", "Its"], correct: 0 },
+      { q: "<strong>The children</strong> are happy.", a: ["They", "Them"], correct: 0 },
+      { q: "<strong>John</strong> likes science.", a: ["Him", "He"], correct: 1 },
+      { q: "I know <strong>Tom</strong>.", a: ["he", "him"], correct: 1 },
+      { q: "The teacher helps <strong>the students</strong>.", a: ["them", "they"], correct: 0 },
+      { q: "We visit <strong>our grandparents</strong> every weekend.", a: ["them", "they"], correct: 0 },
+      { q: "Sarah calls <strong>her mother</strong> every day.", a: ["she", "her"], correct: 1 },
+      { q: "The children play with <strong>the dog</strong>.", a: ["it", "he"], correct: 0 },
+      { q: "My parents love <strong>my brother and me</strong>.", a: ["we", "us"], correct: 1 },
+      { q: "I see <strong>Emma and Kate</strong> at school.", a: ["they", "them"], correct: 1 },
+      { q: "_____ am 13 years old.", a: ["I", "i"], correct: 0 },
+      { q: "My name is _____.", a: ["Tom", "tom"], correct: 0 },
+      { q: "We have English on _____.", a: ["Monday", "monday"], correct: 0 },
+      { q: "She is from _____.", a: ["Thailand", "thailand"], correct: 0 },
+      { q: "They live in _____.", a: ["Bangkok", "bangkok"], correct: 0 },
+      { q: "I can speak _____.", a: ["English", "english"], correct: 0 },
+      { q: "My birthday is in _____.", a: ["July", "july"], correct: 0 },
+      { q: "_____ is my teacher.", a: ["Mr. Brown", "mr. brown"], correct: 0 },
+      { q: "I like to eat _____.", a: ["Pizza", "pizza"], correct: 1 },
+      { q: "My favorite animal is a _____.", a: ["Dog", "dog"], correct: 1 },
+      { q: "She has two _____.", a: ["Cats", "cats"], correct: 1 },
+      { q: "We read many _____ in the library.", a: ["Books", "books"], correct: 1 },
+      { q: "My father drives a _____.", a: ["Car", "car"], correct: 1 },
+      { q: "The _____ is under the table.", a: ["Ball", "ball"], correct: 1 },
+      { q: "I drink _____ every morning.", a: ["Milk", "milk"], correct: 1 }
+    ];
+
+    const state = {
+      order: [],
+      index: 0,
+      score: 0,
+      blueTotal: 0,
+      redTotal: 0,
+      locked: { blue: false, red: false },
+      time: 10,
+      timerId: null,
+      accepting: true,
+      sound: true,
+      audio: null,
+      musicTimer: null,
+      musicGain: null,
+      musicStarted: false,
+      gameStarted: false
+    };
+
+    const els = {
+      game: document.getElementById("game"),
+      blueScore: document.getElementById("blueScore"),
+      redScore: document.getElementById("redScore"),
+      timer: document.getElementById("timer"),
+      qCount: document.getElementById("questionCount"),
+      scoreTrack: document.getElementById("scoreTrack"),
+      marker: document.getElementById("scoreMarker"),
+      ropeWrap: document.getElementById("ropeWrap"),
+      flag: document.getElementById("flag"),
+      blueSide: document.getElementById("blueSide"),
+      redSide: document.getElementById("redSide"),
+      blueDots: document.getElementById("blueDots"),
+      redDots: document.getElementById("redDots"),
+      startOverlay: document.getElementById("startOverlay"),
+      overlay: document.getElementById("overlay"),
+      winnerTitle: document.getElementById("winnerTitle"),
+      winnerSub: document.getElementById("winnerSub"),
+      soundToggle: document.getElementById("soundToggle")
+    };
+
+    function shuffle() {
+      state.order = questions.map((_, i) => i);
+      for (let i = state.order.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.order[i], state.order[j]] = [state.order[j], state.order[i]];
+      }
+    }
+
+    function buildScoreTrack() {
+      for (let i = -7; i <= 7; i++) {
+        const tick = document.createElement("div");
+        tick.className = `tick ${i > 0 ? "pos" : ""}`;
+        tick.textContent = i;
+        els.scoreTrack.appendChild(tick);
+      }
+    }
+
+    function buildDots() {
+      els.blueDots.innerHTML = "";
+      els.redDots.innerHTML = "";
+      for (let i = 1; i <= 7; i++) {
+        const b = document.createElement("span");
+        b.className = `dot ${i <= Math.max(0, -state.score) ? "on blue" : ""}`;
+        els.blueDots.appendChild(b);
+        const r = document.createElement("span");
+        r.className = `dot ${i <= Math.max(0, state.score) ? "on red" : ""}`;
+        els.redDots.appendChild(r);
+      }
+    }
+
+    function currentQuestion() {
+      return questions[state.order[state.index % state.order.length]];
+    }
+
+    function renderQuestion() {
+      const q = currentQuestion();
+      document.querySelectorAll("[data-qnum]").forEach(el => el.textContent = state.order[state.index % state.order.length] + 1);
+      document.querySelectorAll("[data-question]").forEach(el => el.innerHTML = q.q);
+      document.querySelectorAll("[data-answer-a]").forEach(el => el.textContent = q.a[0]);
+      document.querySelectorAll("[data-answer-b]").forEach(el => el.textContent = q.a[1]);
+      els.qCount.textContent = `ข้อที่ ${state.index + 1} / ${questions.length}`;
+      document.querySelectorAll(".answer").forEach(button => button.classList.remove("correct", "wrong"));
+      state.locked.blue = false;
+      state.locked.red = false;
+      state.accepting = state.gameStarted;
+      els.blueSide.classList.remove("locked");
+      els.redSide.classList.remove("locked");
+      if (state.gameStarted) {
+        startTimer();
+      } else {
+        clearInterval(state.timerId);
+        state.time = 10;
+        els.timer.textContent = state.time;
+      }
+    }
+
+    function startTimer() {
+      clearInterval(state.timerId);
+      state.time = 10;
+      els.timer.textContent = state.time;
+      state.timerId = setInterval(() => {
+        state.time -= 1;
+        els.timer.textContent = state.time;
+        if (state.time <= 3 && state.time > 0) playTone("tick");
+        if (state.time <= 0) {
+          clearInterval(state.timerId);
+          state.accepting = false;
+          playTone("wrong");
+          setTimeout(nextQuestion, 650);
+        }
+      }, 1000);
+    }
+
+    function updatePositions() {
+      const unit = Math.min(window.innerWidth, 1600) * 0.023;
+      const shift = state.score * unit;
+      els.game.style.setProperty("--rope-shift", `${shift}px`);
+      els.game.style.setProperty("--marker-shift", `${state.score * (els.scoreTrack.clientWidth - 80) / 14}px`);
+      els.marker.textContent = state.score;
+      els.blueScore.textContent = Math.max(0, -state.score);
+      els.redScore.textContent = Math.max(0, state.score);
+      buildDots();
+    }
+
+    function handleAnswer(event) {
+      const button = event.currentTarget;
+      const team = button.dataset.team;
+      const choice = Number(button.dataset.choice);
+      if (!state.accepting || state.locked[team]) return;
+      const q = currentQuestion();
+      if (choice === q.correct) {
+        clearInterval(state.timerId);
+        state.accepting = false;
+        button.classList.add("correct");
+        const delta = team === "blue" ? -1 : 1;
+        state.score = Math.max(-7, Math.min(7, state.score + delta));
+        if (team === "blue") state.blueTotal += 1;
+        if (team === "red") state.redTotal += 1;
+        playTone("correct");
+        flash(team);
+        updatePositions();
+        if (state.score === -7 || state.score === 7) {
+          setTimeout(() => showWinner(team), 720);
+        } else {
+          setTimeout(nextQuestion, 850);
+        }
+      } else {
+        state.locked[team] = true;
+        button.classList.add("wrong");
+        document.getElementById(`${team}Side`).classList.add("locked");
+        playTone("wrong");
+        if (state.locked.blue && state.locked.red) {
+          state.accepting = false;
+          clearInterval(state.timerId);
+          setTimeout(nextQuestion, 700);
+        }
+      }
+    }
+
+    function flash(team) {
+      const side = document.getElementById(`${team}Side`);
+      side.classList.remove("flash");
+      void side.offsetWidth;
+      side.classList.add("flash");
+    }
+
+    function nextQuestion() {
+      state.index += 1;
+      if (state.index >= questions.length) {
+        shuffle();
+        state.index = 0;
+      }
+      renderQuestion();
+    }
+
+    function showWinner(team) {
+      clearInterval(state.timerId);
+      state.accepting = false;
+      const name = team === "blue" ? "BLUE TEAM" : "RED TEAM";
+      const color = team === "blue" ? "#0759c9" : "#d71920";
+      els.winnerTitle.textContent = `${name} WINS!`;
+      els.winnerSub.textContent = team === "blue" ? "ดึงเชือกถึง -7 แล้ว" : "ดึงเชือกถึง +7 แล้ว";
+      els.winnerTitle.style.setProperty("--winner-color", color);
+      els.overlay.classList.add("show");
+      playTone("winner");
+    }
+
+    function resetGame() {
+      clearInterval(state.timerId);
+      stopMusic();
+      state.gameStarted = false;
+      state.accepting = false;
+      state.index = 0;
+      state.score = 0;
+      state.blueTotal = 0;
+      state.redTotal = 0;
+      els.overlay.classList.remove("show");
+      els.startOverlay.classList.add("show");
+      shuffle();
+      updatePositions();
+      renderQuestion();
+    }
+
+    function beginGame() {
+      if (state.gameStarted) return;
+      state.gameStarted = true;
+      state.accepting = true;
+      els.startOverlay.classList.remove("show");
+      startMusic();
+      startTimer();
+    }
+
+    function ensureAudio() {
+      if (!state.audio) {
+        state.audio = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (state.audio.state === "suspended") state.audio.resume();
+    }
+
+    function startMusic() {
+      if (!state.sound || state.musicStarted) return;
+      try {
+        ensureAudio();
+        const ctx = state.audio;
+        state.musicStarted = true;
+        state.musicGain = ctx.createGain();
+        state.musicGain.gain.setValueAtTime(.055, ctx.currentTime);
+        state.musicGain.connect(ctx.destination);
+
+        const playBar = () => {
+          if (!state.sound || !state.musicStarted || !state.audio) return;
+          const now = ctx.currentTime;
+          const notes = [262, 330, 392, 523, 392, 330, 294, 392];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = i % 2 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(freq, now + i * .24);
+            gain.gain.setValueAtTime(.001, now + i * .24);
+            gain.gain.exponentialRampToValueAtTime(.18, now + i * .24 + .025);
+            gain.gain.exponentialRampToValueAtTime(.001, now + i * .24 + .2);
+            osc.connect(gain).connect(state.musicGain);
+            osc.start(now + i * .24);
+            osc.stop(now + i * .24 + .23);
+          });
+        };
+
+        playBar();
+        state.musicTimer = setInterval(playBar, 2100);
+      } catch (error) {}
+    }
+
+    function stopMusic() {
+      if (state.musicTimer) clearInterval(state.musicTimer);
+      state.musicTimer = null;
+      if (state.musicGain) {
+        try {
+          state.musicGain.gain.exponentialRampToValueAtTime(.001, state.audio.currentTime + .12);
+          setTimeout(() => state.musicGain?.disconnect(), 160);
+        } catch (error) {}
+      }
+      state.musicGain = null;
+      state.musicStarted = false;
+    }
+
+    function playTone(type) {
+      if (!state.sound) return;
+      try {
+        ensureAudio();
+        const ctx = state.audio;
+        const now = ctx.currentTime;
+        const sequence = {
+          correct: [[660, .07], [880, .1], [1175, .12]],
+          wrong: [[180, .12], [120, .16]],
+          winner: [[523, .12], [659, .12], [784, .12], [1046, .28]],
+          tick: [[420, .045]]
+        }[type];
+        let offset = 0;
+        sequence.forEach(([freq, dur]) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === "wrong" ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(freq, now + offset);
+          gain.gain.setValueAtTime(.001, now + offset);
+          gain.gain.exponentialRampToValueAtTime(.16, now + offset + .015);
+          gain.gain.exponentialRampToValueAtTime(.001, now + offset + dur);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + dur + .02);
+          offset += dur + .035;
+        });
+      } catch (error) {}
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    document.querySelectorAll(".answer").forEach(button => button.addEventListener("pointerdown", handleAnswer));
+    document.getElementById("restart").addEventListener("click", resetGame);
+    document.getElementById("playAgain").addEventListener("click", resetGame);
+    document.getElementById("startGame").addEventListener("click", beginGame);
+    document.getElementById("fullscreen").addEventListener("click", toggleFullscreen);
+    els.soundToggle.addEventListener("click", () => {
+      state.sound = !state.sound;
+      els.soundToggle.textContent = state.sound ? "🔊 เปิดเสียง" : "🔇 ปิดเสียง";
+      if (state.sound) {
+        playTone("tick");
+        if (state.gameStarted) startMusic();
+      } else {
+        stopMusic();
+      }
+    });
+    window.addEventListener("resize", updatePositions);
+
+    buildScoreTrack();
+    resetGame();
+  </script>
+
+
+</body></html>
